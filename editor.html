@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff8f5">
+<title>Editor Ucapan | DANI GREETING STUDIO</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#fff8f5;
+  color:#342923;
+  font-family:'DM Sans',sans-serif;
+}
+
+header{
+  padding:18px 6%;
+  border-bottom:1px solid #eadbd5;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+.logo b{font-weight:700}
+
+header a{
+  color:#a87570;
+  font-size:12px;
+  text-decoration:none;
+}
+
+.heading{
+  text-align:center;
+  padding:35px 15px 20px;
+}
+
+.heading small{
+  letter-spacing:3px;
+  color:#a87570;
+}
+
+.heading h1{
+  font-family:'Playfair Display',serif;
+  font-size:35px;
+  font-weight:500;
+}
+
+.heading em{color:#b87978}
+
+.editor{
+  max-width:950px;
+  margin:20px auto 70px;
+  padding:0 18px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+
+.panel{
+  background:white;
+  padding:23px;
+  border:1px solid #eadbd5;
+}
+
+.panel h2{
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+  font-size:23px;
+  margin-top:0;
+}
+
+.field{margin-bottom:17px}
+
+label{
+  display:block;
+  font-size:12px;
+  margin-bottom:7px;
+  color:#725e55;
+}
+
+input,textarea{
+  width:100%;
+  padding:13px;
+  border:1px solid #eadbd5;
+  background:#fffaf8;
+  border-radius:3px;
+  font-family:inherit;
+  font-size:13px;
+  color:#342923;
+}
+
+textarea{
+  min-height:105px;
+  resize:vertical;
+}
+
+input:focus,textarea:focus{
+  outline:1px solid #b87978;
+}
+
+input[type=file]{
+  background:white;
+}
+
+.preview{
+  background:#f1d9d0;
+  padding:25px 18px;
+  text-align:center;
+  min-height:390px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+.preview small{
+  letter-spacing:2px;
+  font-size:9px;
+  color:#98766d;
+}
+
+.preview h2{
+  font-family:'Playfair Display',serif;
+  font-size:35px;
+  font-style:italic;
+  font-weight:500;
+  line-height:1.1;
+  margin:20px 0;
+  color:#795b54;
+  overflow-wrap:anywhere;
+}
+
+.preview .message{
+  white-space:pre-wrap;
+  font-size:12px;
+  line-height:1.8;
+  color:#725e55;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+
+#photoPreview{
+  width:100%;
+  max-height:190px;
+  object-fit:cover;
+  margin:12px 0;
+  display:none;
+}
+
+.preview-date{
+  font-size:10px;
+  color:#98766d;
+  margin-top:15px;
+}
+
+.action{
+  display:block;
+  width:100%;
+  padding:14px;
+  background:#a96f6b;
+  color:white;
+  border:0;
+  margin-top:18px;
+  font-size:12px;
+  cursor:pointer;
+}
+
+footer{
+  text-align:center;
+  padding:25px;
+  color:#98766d;
+  font-size:10px;
+}
+
+@media(max-width:700px){
+  .editor{grid-template-columns:1fr}
+  .heading h1{font-size:30px}
+  .panel{padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">DANI <b>GREETING STUDIO</b></div>
+  <a href="templates.html">← Kembali ke Katalog</a>
+</header>
+
+<section class="heading">
+  <small>CREATE YOUR SPECIAL MOMENT</small>
+  <h1>Buat <em>ucapanmu.</em></h1>
+  <p>Isi cerita dan lihat hasilnya secara langsung.</p>
+</section>
+
+<main class="editor">
+
+  <section class="panel">
+    <h2>Personalisasi Ucapan</h2>
+
+    <div class="field">
+      <label>Nama penerima</label>
+      <input id="recipient" type="text"
+      placeholder="Contoh: Sayangku">
+    </div>
+
+    <div class="field">
+      <label>Nama pengirim</label>
+      <input id="sender" type="text"
+      placeholder="Contoh: Dani">
+    </div>
+
+    <div class="field">
+      <label>Tanggal spesial</label>
+      <input id="date" type="date">
+    </div>
+
+    <div class="field">
+      <label>Pesan pribadi</label>
+      <textarea id="message"
+      placeholder="Tuliskan pesan spesialmu di sini..."></textarea>
+    </div>
+
+    <div class="field">
+      <label>Unggah foto</label>
+      <input id="photo" type="file" accept="image/*">
+    </div>
+
+    <button class="action" id="resetButton" type="button">
+      Reset Editor
+    </button>
+  </section>
+
+  <section class="panel">
+    <h2>Pratinjau Desain</h2>
+
+    <div class="preview">
+      <small> A LITTLE NOTE FOR YOU </small>
+
+      <div style="font-size:30px;margin-top:15px">✿</div>
+
+      <h2 id="previewRecipient">Your Special Person</h2>
+
+      <img id="photoPreview" alt="Foto ucapan">
+
+      <div class="message" id="previewMessage">
+        Pesan spesialmu akan tampil di sini.
+      </div>
+
+      <div class="preview-date" id="previewDate"></div>
+
+      <small style="margin-top:25px">
+        WITH LOVE, ALWAYS
+      </small>
+
+      <p id="previewSender"
+      style="font-family:'Playfair Display',serif;font-style:italic">
+        From Someone Special
+      </p>
+    </div>
+
+    <button class="action" id="downloadButton" type="button">
+      Unduh Pratinjau sebagai HTML
+    </button>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 DANI GREETING STUDIO
+</footer>
+
+<script>
+const recipient = document.getElementById('recipient');
+const sender = document.getElementById('sender');
+const date = document.getElementById('date');
+const message = document.getElementById('message');
+const photo = document.getElementById('photo');
+
+const previewRecipient = document.getElementById('previewRecipient');
+const previewSender = document.getElementById('previewSender');
+const previewMessage = document.getElementById('previewMessage');
+const previewDate = document.getElementById('previewDate');
+const photoPreview = document.getElementById('photoPreview');
+
+function updatePreview(){
+  previewRecipient.textContent =
+    recipient.value.trim() || 'Your Special Person';
+
+  previewSender.textContent =
+    sender.value.trim() || 'From Someone Special';
+
+  previewMessage.textContent =
+    message.value || 'Pesan spesialmu akan tampil di sini.';
+
+  previewDate.textContent = date.value
+    ? new Date(date.value + 'T00:00:00').toLocaleDateString('id-ID',{
+        day:'numeric',month:'long',year:'numeric'
+      })
+    : '';
+}
+
+[recipient,sender,date,message].forEach(input=>{
+  input.addEventListener('input',updatePreview);
+});
+
+let photoData = '';
+
+photo.addEventListener('change',function(){
+  const file = this.files[0];
+
+  if(!file){
+    photoData='';
+    photoPreview.style.display='none';
+    return;
+  }
+
+  if(!file.type.startsWith('image/')){
+    alert('Pilih file gambar.');
+    this.value='';
+    return;
+  }
+
+  if(file.size > 5 * 1024 * 1024){
+    alert('Ukuran foto maksimal 5 MB.');
+    this.value='';
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e){
+    photoData = e.target.result;
+    photoPreview.src = photoData;
+    photoPreview.style.display='block';
+  };
+
+  reader.readAsDataURL(file);
+});
+
+document.getElementById('resetButton')
+.addEventListener('click',function(){
+  recipient.value='';
+  sender.value='';
+  date.value='';
+  message.value='';
+  photo.value='';
+  photoData='';
+  photoPreview.src='';
+  photoPreview.style.display='none';
+  updatePreview();
+});
+
+document.getElementById('downloadButton')
+.addEventListener('click',function(){
+
+  const safe = value => String(value)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+
+  const dateText = date.value
+    ? new Date(date.value+'T00:00:00').toLocaleDateString('id-ID')
+    : '';
+
+  const html = `<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ucapan Spesial</title>
+<style>
+body{margin:0;background:#fff8f5;font-family:Georgia,serif;
+display:grid;place-items:center;min-height:100vh;padding:20px;
+box-sizing:border-box}
+.card{background:#f1d9d0;padding:35px 22px;text-align:center;
+max-width:430px;width:100%;box-sizing:border-box}
+h1{font-style:italic;font-weight:normal;color:#795b54}
+p{line-height:1.8;white-space:pre-wrap}
+img{max-width:100%;max-height:300px;object-fit:cover}
+small{letter-spacing:2px;color:#98766d}
+</style>
+</head>
+<body>
+<div class="card">
+<small>A LITTLE NOTE FOR YOU</small>
+<h1>${safe(recipient.value || 'Your Special Person')}</h1>
+${photoData ? `<img src="${photoData}" alt="Foto">` : ''}
+<p>${safe(message.value || 'Dengan cinta dan doa terbaik.')}</p>
+<p>${safe(dateText)}</p>
+<small>WITH LOVE, ALWAYS</small>
+<p>${safe(sender.value || 'From Someone Special')}</p>
+</div>
+</body>
+</html>`;
+
+  const blob = new Blob([html],{type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+
+  link.href=url;
+  link.download='ucapan-spesial.html';
+  link.click();
+
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+
+const params = new URLSearchParams(location.search);
+const template = params.get('template');
+
+const titles = {
+  birthday:'Birthday Surprise',
+  anniversary:'Wedding Anniversary',
+  love:'Romantic Love Story'
+};
+
+if(titles[template]){
+  document.title = titles[template] + ' | DANI GREETING STUDIO';
+}
+</script>
+
+</body>
+</html>
