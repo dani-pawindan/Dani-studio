@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8f5">
+  <title>Katalog Desain | DANI GREETING STUDIO</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .catalog-page{min-height:100vh;background:#fff8f5}
+    .catalog-head{text-align:center;padding:65px 7% 35px}
+    .catalog-head h1{font-family:'Playfair Display',serif;font-size:42px;font-weight:500}
+    .catalog-head h1 em{color:#b87978}
+    .catalog-head p{color:#88766d;font-size:13px;line-height:1.8}
+    .catalog-grid{max-width:1050px;margin:auto;padding:20px 7% 80px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .catalog-card{background:#fff;border:1px solid #eadbd5}
+    .catalog-art{height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+    .catalog-art span{font-size:38px;color:#a87570}
+    .catalog-art h2{font-family:'Playfair Display',serif;font-size:35px;font-weight:500;font-style:italic;color:#795b54;line-height:1.1}
+    .catalog-art small{font-size:8px;letter-spacing:2px;color:#98766d}
+    .catalog-card:nth-child(1) .catalog-art{background:#f1d9d0}
+    .catalog-card:nth-child(2) .catalog-art{background:#e8ded0}
+    .catalog-card:nth-child(3) .catalog-art{background:#e9d5d6}
+    .catalog-info{padding:20px}
+    .catalog-info h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:500;margin:0 0 8px}
+    .catalog-info p{font-size:11px;line-height:1.7;color:#88766d;min-height:38px}
+    .choose-btn{display:block;text-align:center;background:#a96f6b;color:white;padding:13px;font-size:11px;margin-top:18px}
+    .back-link{display:inline-block;margin-top:15px;font-size:12px;color:#a87570}
+    @media(max-width:700px){.catalog-grid{grid-template-columns:1fr;max-width:430px}.catalog-head h1{font-size:35px}.catalog-art{height:250px}}
+  </style>
+</head>
+<body>
+<div class="catalog-page">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">D</span>
+      <span>DANI <b>GREETING STUDIO</b></span>
+    </a>
+    <a class="nav-cta" href="index.html">Beranda</a>
+  </header>
+
+  <section class="catalog-head">
+    <span class="eyebrow">OUR SPECIAL COLLECTION</span>
+    <h1>Pilih <em>ceritamu.</em></h1>
+    <p>Temukan desain yang tepat untuk menyampaikan<br>perasaan kepada orang tersayang.</p>
+  </section>
+
+  <main class="catalog-grid">
+    <article class="catalog-card">
+      <div class="catalog-art">
+        <span>✷</span>
+        <h2>Happy<br>Birthday</h2>
+        <small>A DAY TO REMEMBER</small>
+      </div>
+      <div class="catalog-info">
+        <h3>Birthday Surprise</h3>
+        <p>Berikan kejutan ulang tahun yang personal dan penuh kenangan.</p>
+        <a class="choose-btn" href="editor.html?template=birthday">Pilih Desain ↗</a>
+      </div>
+    </article>
+
+    <article class="catalog-card">
+      <div class="catalog-art">
+        <span>♡</span>
+        <h2>Our<br>Story</h2>
+        <small>ANOTHER YEAR WITH YOU</small>
+      </div>
+      <div class="catalog-info">
+        <h3>Wedding Anniversary</h3>
+        <p>Rayakan perjalanan cinta dengan halaman kenangan istimewa.</p>
+        <a class="choose-btn" href="editor.html?template=anniversary">Pilih Desain ↗</a>
+      </div>
+    </article>
+
+    <article class="catalog-card">
+      <div class="catalog-art">
+        <span>∞</span>
+        <h2>Dear<br>Love</h2>
+        <small>A LETTER FROM THE HEART</small>
+      </div>
+      <div class="catalog-info">
+        <h3>Romantic Love Story</h3>
+        <p>Sampaikan isi hati melalui cerita dan pesan penuh cinta.</p>
+        <a class="choose-btn" href="editor.html?template=love">Pilih Desain ↗</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="index.html">
+      <span class="brand-mark">D</span>
+      <span>DANI <b>GREETING STUDIO</b></span>
+    </a>
+    <p>Made with care, for moments that matter.</p>
+    <span class="copyright">© 2026 DANI GREETING STUDIO</span>
+  </footer>
+</div>
+</body>
+</html>
