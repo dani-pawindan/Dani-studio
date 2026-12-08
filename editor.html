@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -362,60 +361,65 @@ document.getElementById('resetButton')
   updatePreview();
 });
 
+
 document.getElementById('downloadButton')
-.addEventListener('click',function(){
+.addEventListener('click', async function(){
 
-  const safe = value => String(value)
-    .replace(/&/g,'&amp;')
-    .replace(/</g,'&lt;')
-    .replace(/>/g,'&gt;')
-    .replace(/"/g,'&quot;');
+  const slug = crypto.randomUUID().replaceAll('-', '');
 
-  const dateText = date.value
-    ? new Date(date.value+'T00:00:00').toLocaleDateString('id-ID')
-    : '';
+  const data = {
+    slug: slug,
+    template: template || 'birthday',
+    recipient: recipient.value.trim(),
+    sender: sender.value.trim(),
+    event_date: date.value || null,
+    message: message.value.trim(),
+    photo_url: null
+  };
 
-  const html = `<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ucapan Spesial</title>
-<style>
-body{margin:0;background:#fff8f5;font-family:Georgia,serif;
-display:grid;place-items:center;min-height:100vh;padding:20px;
-box-sizing:border-box}
-.card{background:#f1d9d0;padding:35px 22px;text-align:center;
-max-width:430px;width:100%;box-sizing:border-box}
-h1{font-style:italic;font-weight:normal;color:#795b54}
-p{line-height:1.8;white-space:pre-wrap}
-img{max-width:100%;max-height:300px;object-fit:cover}
-small{letter-spacing:2px;color:#98766d}
-</style>
-</head>
-<body>
-<div class="card">
-<small>A LITTLE NOTE FOR YOU</small>
-<h1>${safe(recipient.value || 'Your Special Person')}</h1>
-${photoData ? `<img src="${photoData}" alt="Foto">` : ''}
-<p>${safe(message.value || 'Dengan cinta dan doa terbaik.')}</p>
-<p>${safe(dateText)}</p>
-<small>WITH LOVE, ALWAYS</small>
-<p>${safe(sender.value || 'From Someone Special')}</p>
-</div>
-</body>
-</html>`;
+  if (!data.recipient) {
+    alert('Nama penerima wajib diisi.');
+    return;
+  }
 
-  const blob = new Blob([html],{type:'text/html;charset=utf-8'});
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
+  this.disabled = true;
+  this.textContent = 'Menyimpan...';
 
-  link.href=url;
-  link.download='ucapan-spesial.html';
-  link.click();
+  try {
+    const response = await fetch(
+      'https://cewxykdwbmklkmsncqsc.supabase.co/rest/v1/greetings',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': 'sb_publishable_FM2xHcZMyIgpQMYpzBQhCQ_MWSgvEPC',
+          'Authorization': 'Bearer sb_publishable_FM2xHcZMyIgpQMYpzBQhCQ_MWSgvEPC',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify(data)
+      }
+    );
 
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
+    if (!response.ok) {
+      throw new Error(await response.text());
+    }
+
+    const shareUrl = new URL('view.html', location.href);
+    shareUrl.searchParams.set('slug', slug);
+
+    alert(
+      'Ucapan berhasil disimpan!\n\nLink ucapan:\n' +
+      shareUrl.href
+    );
+
+  } catch (error) {
+    alert('Gagal menyimpan ucapan: ' + error.message);
+  } finally {
+    this.disabled = false;
+    this.textContent = 'Buat Ucapan';
+  }
 });
+
 
 const params = new URLSearchParams(location.search);
 const template = params.get('template');
