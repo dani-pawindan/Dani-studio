@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ucapan Spesial | DANI GREETING STUDIO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff8f5;color:#342923;font-family:Georgia,serif;padding:24px;min-height:100vh;display:grid;place-items:center}
+.card{width:100%;max-width:430px;background:#f1d9d0;padding:35px 22px;text-align:center;border-radius:18px;box-shadow:0 8px 25px #0001}
+h1{font-style:italic;font-weight:normal;color:#795b54}
+p{line-height:1.8;white-space:pre-wrap}
+img{max-width:100%;max-height:300px;object-fit:cover;border-radius:12px}
+small{letter-spacing:2px;color:#98766d}
+</style>
+</head>
+<body>
+<div class="card" id="content">Memuat ucapan...</div>
+<script>
+const slug = new URLSearchParams(location.search).get('id');
+const box = document.getElementById('content');
+
+if(!slug){
+  box.textContent='Link ucapan tidak lengkap.';
+}else{
+  fetch('https://cewxykdwbmklkmsncqsc.supabase.co/rest/v1/greetings?slug=eq.'+encodeURIComponent(slug)+'&select=*',{
+    headers:{
+      apikey:'sb_publishable_FM2xHcZMyIgpQMYpzBQhCQ_MWSgvEPC',
+      Authorization:'Bearer sb_publishable_FM2xHcZMyIgpQMYpzBQhCQ_MWSgvEPC'
+    }
+  })
+  .then(r=>r.json())
+  .then(rows=>{
+    if(!rows.length){box.textContent='Ucapan tidak ditemukan.';return;}
+    const d=rows[0];
+    box.replaceChildren();
+    const small=document.createElement('small');
+    small.textContent='A LITTLE NOTE FOR YOU';
+    const title=document.createElement('h1');
+    title.textContent=d.recipient;
+    box.append(small,title);
+    if(d.photo_url){
+      const img=document.createElement('img');
+      img.src=d.photo_url;
+      img.alt='Foto';
+      box.append(img);
+    }
+    const message=document.createElement('p');
+    message.textContent=d.message||'Dengan cinta dan doa terbaik.';
+    const date=document.createElement('p');
+    date.textContent=d.event_date||'';
+    const from=document.createElement('p');
+    from.textContent='WITH LOVE, ALWAYS — '+(d.sender||'');
+    box.append(message,date,from);
+  })
+  .catch(()=>box.textContent='Gagal memuat ucapan. Coba lagi.');
+}
+</script>
+</body>
+</html>
